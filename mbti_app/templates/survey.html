@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/mbti.css">
+    <link rel="stylesheet" href="../static/nav.css">
+    <title>MBTI Test - Characterify</title>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <h4>Characterify</h4>
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/test">Test</a></li>
+            <li><a href="#">More</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    
+        <div class="menu-toggle">
+            <input type="checkbox">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+<h2>Survey MBTI</h2>
+
+<form method="POST" action="/result">
+
+    {% for q in questions %}
+    <div class="question-box">
+        <p>{{ loop.index }}. {{ q[1] }}</p>
+        <div class="setuju">
+            <h3>Sangat Tidak Setuju</h3>
+            <h3>Sangat Setuju</h3>
+        </div>
+        
+        <div class="answer">
+        <label class="option1"><input type="radio" name="q{{ loop.index0 }}" value="-2" required>
+        <span class="check"></span>
+        </label>
+        <label class="option2"><input type="radio" name="q{{ loop.index0 }}" value="-1">
+        <span class="check"></span>
+        </label>
+        <label class="option3"><input type="radio" name="q{{ loop.index0 }}" value="0">
+        <span class="check"></span>
+        </label>
+        <label class="option4"><input type="radio" name="q{{ loop.index0 }}" value="2">
+        <span class="check"></span>
+        </label>
+        <label class="option5"><input type="radio" name="q{{ loop.index0 }}" value="1">
+        <span class="check"></span>
+        </label>
+        </div>
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn">Lihat Hasil</button>
+</form>
+<script src="/script"></script>
+</body>
+</html>

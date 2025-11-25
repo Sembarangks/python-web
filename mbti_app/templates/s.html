@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Survey</title>
+</head>
+<body>
+<h2>Test 4n temperament</h2>
+
+
+<form action="/temperament/result" method="POST">
+    {% for q in questions %}
+        <div>
+            <p>{{ loop.index }}. {{ q[1] }}</p>
+
+            <label><input type="radio" name="q{{ loop.index0 }}" value="2" required> Sangat Setuju</label>
+            <label><input type="radio" name="q{{ loop.index0 }}" value="1"> Setuju</label>
+            <label><input type="radio" name="q{{ loop.index0 }}" value="0"> Netral</label>
+            <label><input type="radio" name="q{{ loop.index0 }}" value="-1"> Tidak Setuju</label>
+            <label><input type="radio" name="q{{ loop.index0 }}" value="-2"> Sangat Tidak Setuju</label>
+        </div>
+        <hr>
+    {% endfor %}
+
+    <button type="submit" class="btn">Lihat Hasil</button>
+</form>
+
+</body>
+</html>
